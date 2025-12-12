@@ -6,11 +6,26 @@
 
 body {
     font-family: 'Unbounded', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(224,255,255,1) 100%);
+    background: linear-gradient(to right, #02060c 1%,#192b33 100%); /*linear-gradient(to right, #092233 0%,#264c49 100%); linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(224,255,255,1) 100%);*/
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    transform: translate3d(0, 0, 0);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     padding: 20px;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .container {
@@ -27,22 +42,23 @@ body {
     font-family: 'Unbounded', sans-serif;
     font-size: clamp(32px, 5vw, 64px);
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.7);
+    color: rgb(255, 255, 255);
     text-align: center;
     margin-bottom: 0;
+    animation: scale 0.5s ease;
 }
 
 .progress {
     font-family: 'Unbounded', sans-serif;
     font-size: clamp(48px, 6vw, 80px);
     font-weight: 700;
-    background: linear-gradient(90deg, rgba(108,126,86,1) 0%, rgba(0,255,0,1) 100%);
+    background: linear-gradient(90deg, rgb(141, 208, 255) 0%, rgb(105, 145, 255) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-align: center;
     animation: scale 0.5s ease;
-    margin-top: 10px;
+    margin-top: -10px;
 }
 
 .telegram-btn {
@@ -59,19 +75,26 @@ body {
     color: white;
     cursor: pointer;
     transition: all 0.3s ease;
+    animation: scale2 0.5s ease;
 }
 
+/*.telegram-btn:hover {
+    transform: translateY(-5px) scaleX(1.1);
+}*/
+
 .telegram-btn:hover {
-    transform: scale(1.1);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0px 25px rgba(0, 187, 255, 0.5);
 }
 
 .subtitle {
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.59);
+    color: rgba(116, 255, 204, 0.72);
     margin-top: 72px;
     margin-bottom: 70px;
     text-align: center;
+    animation: scale 0.5s ease;
 }
 
 .messages-container {
@@ -80,31 +103,42 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    animation: scale2 0.5s ease;
 }
 
 .message-card {
-    background: rgba(255, 255, 255, 0.24);
-    border: 7px solid rgba(167, 167, 167, 0.19);
+    background: rgba(0, 0, 0, 0.1);
+    border: 7px solid rgba(0, 0, 0, 0.1);
     border-radius: 30px;
     padding: 29px;
     transition: all 0.3s ease;
 }
 
 .message-card:hover {
-    /*transform: scale(1.05);*/
-    border: 7px solid gray;
-}
-.message-card:hover message-author {
-    /*transform: scale(1.05);*/
-    color: black;
+    /*transform: translateY(-10px) scaleX(1.1);*/
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
 }
 
 @keyframes scale {
     from {
-        transform: scale(0.6);
+        transform: translateX(-20px);
+        opacity: 0;
     }
     to {
-        transform: scale(1);
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+
+@keyframes scale2 {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0px);
+        opacity: 1;
     }
 }
 
@@ -119,14 +153,14 @@ body {
 .message-id {
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.63);
+    color: rgba(255, 211, 0, 0.63);
 }
 
 .message-author {
     font-family: 'Unbounded', sans-serif;
     font-size: clamp(18px, 2.5vw, 24px);
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.63);
+    color: rgba(85, 194, 255, 0.63);
     text-align: right;
 }
 
@@ -140,7 +174,7 @@ body {
 .message-text {
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 400;
-    color: black;
+    color: #ffe872;
     flex: 1;
     text-align: right;
 }
@@ -149,7 +183,7 @@ body {
     font-family: 'Unbounded', sans-serif;
     font-size: clamp(14px, 2vw, 16px);
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.63);
+    color: rgba(255, 255, 255, 0.38);
     text-align: right;
     white-space: nowrap;
 }
@@ -200,3 +234,13 @@ body {
         text-align: left;
     }
 }
+
+.snowflake {
+    color: #fff;
+    font-size: 1em;
+    font-family: Arial, sans-serif;
+    text-shadow: 0 0 5px #000;
+}
+
+.snowflake,.snowflake .inner{animation-iteration-count:infinite;animation-play-state:running}@keyframes snowflakes-fall{0%{transform:translateY(0)}100%{transform:translateY(110vh)}}@keyframes snowflakes-shake{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}.snowflake{position:fixed;top:-10%;z-index:9999;-webkit-user-select:none;user-select:none;cursor:default;pointer-events:none;animation-name:snowflakes-shake;animation-duration:3s;animation-timing-function:ease-in-out}.snowflake .inner{animation-duration:10s;animation-name:snowflakes-fall;animation-timing-function:linear}.snowflake:nth-of-type(0){left:1%;animation-delay:0s}.snowflake:nth-of-type(0) .inner{animation-delay:0s}.snowflake:first-of-type{left:10%;animation-delay:1s}.snowflake:first-of-type .inner,.snowflake:nth-of-type(8) .inner{animation-delay:1s}.snowflake:nth-of-type(2){left:20%;animation-delay:.5s}.snowflake:nth-of-type(2) .inner,.snowflake:nth-of-type(6) .inner{animation-delay:6s}.snowflake:nth-of-type(3){left:30%;animation-delay:2s}.snowflake:nth-of-type(11) .inner,.snowflake:nth-of-type(3) .inner{animation-delay:4s}.snowflake:nth-of-type(4){left:40%;animation-delay:2s}.snowflake:nth-of-type(10) .inner,.snowflake:nth-of-type(4) .inner{animation-delay:2s}.snowflake:nth-of-type(5){left:50%;animation-delay:3s}.snowflake:nth-of-type(5) .inner{animation-delay:8s}.snowflake:nth-of-type(6){left:60%;animation-delay:2s}.snowflake:nth-of-type(7){left:70%;animation-delay:1s}.snowflake:nth-of-type(7) .inner{animation-delay:2.5s}.snowflake:nth-of-type(8){left:80%;animation-delay:0s}.snowflake:nth-of-type(9){left:90%;animation-delay:1.5s}.snowflake:nth-of-type(9) .inner{animation-delay:3s}.snowflake:nth-of-type(10){left:25%;animation-delay:0s}.snowflake:nth-of-type(11){left:65%;animation-delay:2.5s}
+
